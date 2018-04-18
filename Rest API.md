@@ -1,0 +1,58 @@
+The following {context-path} can be configured by property `simter.rest.context-path.kv`.It's default value is `/`.
+
+Provide rest APIs:
+
+1. Find key-value pairs
+2. Save or update key-value pairs
+
+## 1. Find key-value pairs
+
+Find single key-value pair or multiple key-value pairs. Multiple keys combine with comma.
+The key could not contains comma symbol `','`.
+
+### Request
+
+```
+GET {context-path}/{key}
+```
+
+Example: 
+
+```
+GET /account           - one key
+GET /account,password  - multiple keys combine with comma
+```
+
+### Response (if at lease one key exists)
+
+```
+200 OK
+Content-Type: application/json;charset=UTF-8
+
+{key1: value1, ...}
+```
+
+### Response: (if all key not exists)
+
+```
+204 No Content
+```
+
+## 2. Save or update key-value pairs
+
+If the key is exists update its value, otherwise create a new key-value pair.
+
+### Request
+
+```
+POST {context-path}/
+Content-Type : application/json;charset=utf-8
+
+{key1: value1, ...}
+```
+
+### Response
+
+```
+204 No Content
+```
