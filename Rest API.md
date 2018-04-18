@@ -2,13 +2,13 @@ The following {context-path} can be configured by property `simter.rest.context-
 
 Provide rest APIs:
 
-1. Find key-value pairs
-2. Save or update key-value pairs
+1. Find key-value pairs by key.
+2. Create or update key-value pairs.
+3. Delete key-value pairs by key.
 
-## 1. Find key-value pairs
+## 1. Find key-value pairs by key
 
-Find single key-value pair or multiple key-value pairs. Multiple keys combine with comma.
-The key could not contains comma symbol `','`.
+Find single key-value pair or multiple key-value pairs. Multiple keys combine with comma. The key could not contains comma symbol `','`.
 
 ### Request
 
@@ -38,7 +38,7 @@ Content-Type: application/json;charset=UTF-8
 204 No Content
 ```
 
-## 2. Save or update key-value pairs
+## 2. Create or update key-value pairs
 
 If the key is exists update its value, otherwise create a new key-value pair.
 
@@ -49,6 +49,29 @@ POST {context-path}/
 Content-Type : application/json;charset=utf-8
 
 {key1: value1, ...}
+```
+
+### Response
+
+```
+204 No Content
+```
+
+## 3. Delete key-value pairs by key
+
+Delete single key-value pair or multiple key-value pairs. Multiple keys combine with comma. The key could not contains comma symbol `','`.
+
+### Request
+
+```
+DELETE {context-path}/{key}
+```
+
+Example: 
+
+```
+DELETE /account           - one key
+DELETE /account,password  - multiple keys combine with comma
 ```
 
 ### Response

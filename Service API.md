@@ -2,6 +2,7 @@ See [KeyValueService](https://github.com/simter/simter-kv/blob/master/simter-kv-
 
 Provide APIs:
 
-1. Get value of the specific key : `fun getValue(key: String): Mono<String>`
-2. Find all key-value pairs by its key : `fun find(vararg keys: String): Mono<Map<String, String>>`
-3. Save or update key-value pairs : `fun save(keyValues: Map<String, String>): Mono<Void>`
+1. Retrieves a value by key : `fun getValue(key: String): Mono<String>`
+2. Find all key-value pairs by key : `fun find(vararg keys: String): Mono<Map<String, String>>`
+3. Create or update key-value pairs : `fun save(keyValues: Map<String, String>): Mono<Void>`
+4. Delete key-value pairs by key : `fun delete(vararg keys: String): Mono<Void>`
