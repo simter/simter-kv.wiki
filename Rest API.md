@@ -1,4 +1,6 @@
-The following {context-path} can be configured by property `simter.rest.context-path.kv`.It's default value is `/`.
+# Rest API for simter-kv
+
+The following `{context-path}` could be configured by property `module.rest-context-path.simter-kv`. Its default value is `/kv`.
 
 Provide rest APIs:
 
